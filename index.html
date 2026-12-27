@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-TECH AI BRAIN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111b2d;padding:20px;
+ border-bottom:1px solid #263b58;
+}
+h2{margin:0;color:#36d6ff}
+small{color:#9aacc5}
+.container{padding:18px;max-width:700px;margin:auto}
+.status{color:#45e5a5;margin:15px 0}
+#chat{
+ height:55vh;overflow-y:auto;
+ background:#101a2a;border-radius:15px;
+ padding:15px;
+}
+.msg{padding:12px;margin:10px 0;border-radius:12px;line-height:1.5}
+.user{background:#17466b;margin-left:35px}
+.ai{background:#26334a;margin-right:35px}
+.controls{display:flex;gap:8px;margin-top:15px}
+input{
+ flex:1;min-width:0;padding:14px;
+ border-radius:10px;border:1px solid #456;
+ background:#101a2a;color:white;font-size:16px
+}
+button{
+ padding:13px;border:0;border-radius:10px;
+ background:#087eaf;color:white;font-weight:bold;
+}
+#mic{background:#13865e}
+.footer{text-align:center;color:#899bb2;margin-top:25px}
+</style>
+</head>
+<body>
+<header>
+<h2>⚡ 4-TECH AI BRAIN</h2>
+<small>Future Technology | Mobile PCB Intelligence</small>
+</header>
+
+<div class="container">
+<div class="status">● AI Interface Online</div>
+
+<div id="chat">
+<div class="msg ai">
+Namaste! Welcome to 4-TECH AI BRAIN.<br>
+Main aapka AI assistant hoon. Aap type ya voice se baat kar sakte hain.
+</div>
+</div>
+
+<div class="controls">
+<input id="message" placeholder="Ask anything...">
+<button onclick="send()">SEND</button>
+<button id="mic" onclick="listen()">🎙️</button>
+</div>
+
+<p class="footer">
+4-TECH AI BRAIN<br>
+PCB Diagnosis | iPhone | Android | Hardware
+</p>
+</div>
+
+<script>
+const chat=document.getElementById("chat");
+
+function add(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function send(){
+ const input=document.getElementById("message");
+ const value=input.value.trim();
+ if(!value)return;
+
+ add(value,"user");
+ input.value="";
+
+ add("Interface ready hai! AI server abhi connect karna baaki hai. Next step mein secure AI API connect karenge.","ai");
+}
+
+function listen(){
+ const SpeechRecognition =
+ window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+ alert("Voice recognition ke liye Chrome browser use karein.");
+ return;
+ }
+
+ const recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.onresult=function(event){
+ document.getElementById("message").value=
+ event.results[0][0].transcript;
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
